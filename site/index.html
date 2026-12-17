@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr" class="seuil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Werenoi, trois formes</title>
+<meta name="description" content="De Montreuil à Diamant noir, un hommage en 3D à parcourir au scroll. Mets un casque.">
+<meta property="og:title" content="Werenoi, trois formes">
+<meta property="og:description" content="De Montreuil à Diamant noir, un hommage en 3D à parcourir au scroll. Mets un casque.">
+<meta name="theme-color" content="#0a0f2e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="monde" aria-hidden="true"></canvas>
+
+<div id="seuil">
+  <button id="avec" aria-label="Entrer avec le son"><span class="title" data-t="AVEC LE SON" data-flat></span><b>Entrer avec le son. Au casque, c’est encore mieux.</b></button>
+  <button id="sans" aria-label="Entrer sans le son"><span class="title" data-t="SANS" data-flat></span><b>Entrer sans le son</b></button>
+</div>
+
+<button id="son" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i><span>Son coupé</span></button>
+
+<nav id="formes" aria-label="Chapitres">
+  <a href="#accueil" aria-label="Accueil"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></svg><b>Accueil</b></a>
+  <a href="#montreuil" aria-label="Montreuil"><svg viewBox="0 0 24 24"><path d="M7 2h10v20H7z"/></svg><b>Montreuil</b></a>
+  <a href="#carre" aria-label="Carré"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg><b>Carré</b></a>
+  <a href="#pyramide" aria-label="Pyramide"><svg viewBox="0 0 24 24"><path d="M12 3l11 18H1z"/></svg><b>Pyramide</b></a>
+  <a href="#diamant" aria-label="Diamant noir"><svg viewBox="0 0 24 24"><path d="M6 4h12l5 6-11 12L1 10z"/></svg><b>Diamant noir</b></a>
+  <a href="#ruban" aria-label="Les six disques"><svg viewBox="0 0 24 24"><path d="M1 8c4-5 7-5 11 0s7 5 11 0v8c-4 5-7 5-11 0s-7-5-11 0z"/></svg><b>Les six disques</b></a>
+  <a href="#aube" aria-label="Hommage"><svg viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><b>Hommage</b></a>
+</nav>
+
+<main>
+  <section id="accueil" data-ch="0"><div class="pin">
+    <p class="note">De sa ville à son dernier album, un hommage en trois formes. Fais défiler.</p>
+    <h1 class="title" data-t="WERENOI">Werenoi</h1>
+  </div></section>
+
+  <section id="montreuil" data-ch="1"><div class="pin">
+    <div class="col">
+      <h2 class="title" data-t="MONTREUIL">Montreuil</h2>
+      <p class="note">Il grandit ici, en Seine-Saint-Denis. En février 2021, il dévoile son premier morceau, Guadalajara.</p>
+      <p class="note">Cette tour est faite de 1 764 briques. Elles vont servir à tout le reste.</p>
+    </div>
+  </div></section>
+
+  <section id="carre" data-ch="2"><div class="pin">
+    <div class="col">
+      <h2 class="title" data-t="CARRÉ">Carré</h2>
+      <p class="note">Mars 2023, son premier album studio. C’est le plus vendu de l’année en France, avec 196 375 ventes.</p>
+      <a class="note play" href="https://open.spotify.com/track/5kfAx6phDHPpz5g8IAPyc2" target="_blank" rel="noreferrer"><i></i><span>Chemin d’or en entier sur Spotify</span></a>
+    </div>
+  </div></section>
+
+  <section id="pyramide" data-ch="3"><div class="pin">
+    <div class="col">
+      <h2 class="title" data-t="PYRAMIDE">Pyramide</h2>
+      <div class="duo">
+        <p class="note">16 février 2024. Les mêmes briques, sur 21 étages. Avec 276 932 ventes, il termine l’année numéro un, pour la deuxième fois de suite.</p>
+        <a class="note play" href="https://open.spotify.com/track/2hDrCkZb3qiCbns3O4IwwD" target="_blank" rel="noreferrer"><i></i><span>Chemin de diamant en entier sur Spotify</span></a>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="diamant" data-ch="4"><div class="pin">
+    <div class="col">
+      <h2 class="title" data-t="DIAMANT NOIR">Diamant noir</h2>
+      <p class="note">11 avril 2025. Il sort cinq semaines avant sa disparition, et sera certifié disque de diamant.</p>
+      <a class="note play" href="https://open.spotify.com/track/66ku4Gq4k5xUqdVL4Oam2r" target="_blank" rel="noreferrer"><i></i><span>Poney en entier sur Spotify</span></a>
+    </div>
+  </div></section>
+
+  <section id="ruban" data-ch="5" data-hold="0.86"><div class="pin">
+    <div class="col reveal">
+      <h2 class="cache">Les six disques</h2>
+      <ol id="disques"></ol>
+      <div id="infos"><p></p><p><span>Extrait</span> : <b></b></p><button id="voir">Voir tous les titres</button></div>
+    </div>
+  </div></section>
+
+  <section id="aube" data-ch="6"><div class="pin">
+    <div class="fin">
+      <h2 class="note">Jérémy Bana Owona, dit Werenoi</h2>
+      <p class="note">30 janvier 1994 – 17 mai 2025. Repose en paix.</p>
+    </div>
+    <footer>
+      <p>Hommage de fan, gratuit. Sans lien avec l’artiste, sa famille ou son label.</p>
+      <p>Sources : Wikipédia, Billboard France, Konbini, Purebreak. Extraits et pochettes : Apple Music. <a id="haut" href="#accueil">Revenir en haut</a></p>
+    </footer>
+  </div></section>
+</main>
+
+<dialog id="titres" aria-labelledby="t-disque"><header><h2 id="t-disque"></h2><button id="fermer">Fermer</button></header><ol data-lenis-prevent></ol></dialog>
+<script src="app.js"></script>
+</body>
+</html>

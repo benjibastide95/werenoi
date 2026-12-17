@@ -1,0 +1,110 @@
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+:root{--ink:#e6ecff;--paper:#0a0f2e;--deep:#0a0f2e;--g:clamp(16px,3.2vw,52px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--deep);scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{color:var(--ink);font:500 clamp(16px,1.15vw,20px)/1.4 Archivo,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+#monde{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.plat #monde{display:none}
+main{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:none}
+.pin a,.pin button{pointer-events:auto}
+#accueil{height:210vh}#ruban{height:760vh}#montreuil{height:230vh}#carre,#pyramide{height:280vh}#diamant{height:300vh}#aube{height:150vh}
+
+.title{color:var(--ink);font-size:0;line-height:0;width:100%;visibility:hidden;transition:color .5s}
+.pret .title{visibility:visible}
+.title svg{display:block;width:100%;height:100%;overflow:visible}
+.title text{font:900 200px Archivo;fill:currentColor}
+
+/* Les textes sont posés sur des aplats pleins : toujours lisibles sur la trame */
+.note{display:block;width:fit-content;max-width:25em;padding:.7em .9em .75em;background:var(--ink);color:var(--paper);font-weight:600;text-align:left;text-wrap:pretty;transition:background-color .5s,color .5s}
+.play{text-decoration:none;display:flex;align-items:center;gap:.8em;min-height:52px;border:0;font:inherit;font-weight:800;cursor:pointer;background:var(--paper);color:var(--ink)}
+.play i{flex:none;width:14px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 50%,100% 50%,0 100%);transition:clip-path .25s}
+.play:hover{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+
+#accueil .title{position:absolute;left:var(--g);right:var(--g);bottom:var(--g);width:auto}
+#accueil .note{position:absolute;left:var(--g);top:var(--g);max-width:21em}
+.col{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);display:grid;gap:14px}
+#montreuil .col{width:min(46vw,760px);top:auto;bottom:var(--g);transform:none}
+#carre .col{width:min(34vw,58vh)}
+#carre .note,#diamant .note{width:auto;max-width:none}
+#pyramide .col{left:50%;top:auto;bottom:var(--g);transform:translateX(-50%);width:min(1000px,calc(100vw - 2*var(--g) - 90px),118vh)}
+.duo{display:flex;gap:14px;align-items:stretch;justify-content:space-between}
+.duo .note{max-width:34em}.duo .play{flex:none}
+#diamant .col{left:auto;right:calc(var(--g) + 76px);width:min(37vw,66vh)}
+.fin{position:absolute;left:var(--g);bottom:calc(var(--g) + 64px);display:grid;gap:8px}
+.fin h2{font-size:clamp(24px,2.7vw,44px);font-weight:800;line-height:1.08;letter-spacing:-.015em;max-width:none}
+footer{position:absolute;left:0;right:0;bottom:0;padding:16px var(--g);display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;background:var(--paper);color:var(--ink);font-size:14px}
+footer a{color:inherit;font-weight:700;text-underline-offset:3px;margin-left:.6em}
+
+#formes{position:fixed;z-index:3;right:var(--g);top:44%;transform:translateY(-50%);display:grid;background:var(--paper);transition:background-color .5s}
+#formes a{position:relative;display:grid;place-items:center;width:44px;height:44px;color:var(--ink);transition:color .5s}
+#formes svg{width:18px;fill:transparent;stroke:currentColor;stroke-width:2.2;transition:fill .3s,transform .4s cubic-bezier(.2,.9,.2,1)}
+#formes a:hover svg{transform:scale(1.3)}
+#formes [aria-current] svg{fill:currentColor;transform:scale(1.45)}
+#formes b{position:absolute;right:52px;padding:.3em .6em;background:var(--ink);color:var(--paper);font-size:14px;font-weight:700;white-space:nowrap;opacity:0;transform:translateX(8px);pointer-events:none;transition:.2s}
+#formes a:hover b,#formes a:focus-visible b{opacity:1;transform:none}
+
+/* Entrée : avec ou sans le son */
+#seuil{position:fixed;z-index:6;left:var(--g);right:var(--g);bottom:var(--g);display:grid;grid-template-columns:2.4fr 1fr;gap:14px;visibility:hidden}
+.pret #seuil{visibility:visible}
+#seuil button{display:grid;gap:14px;padding:clamp(14px,1.6vw,26px);border:0;font:inherit;font-weight:700;text-align:left;cursor:pointer;background:var(--ink);color:var(--paper);transition:clip-path .6s cubic-bezier(.7,0,.2,1),background-color .2s,color .2s;clip-path:inset(0)}
+#seuil #sans{background:var(--paper);color:var(--ink)}
+#seuil .title{color:inherit;height:clamp(84px,19vh,190px);transform-origin:bottom;transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+#seuil button:hover{background:#ffb347;color:var(--paper)}
+#seuil button:hover .title{transform:scaleY(1.12)}
+#seuil.parti button{clip-path:inset(100% 0 0 0)}
+.seuil #formes,.seuil #son{visibility:hidden}
+html.seuil{overflow:hidden}.seuil main{opacity:0}
+
+#son{position:fixed;z-index:4;right:var(--g);top:var(--g);display:flex;align-items:center;gap:3px;min-height:44px;padding:0 14px;border:0;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .5s,color .5s}
+#son i{width:4px;height:20px;background:currentColor;transform:scaleY(.12);transform-origin:bottom}
+#son span{margin-left:9px}
+#son:hover{background:var(--ink);color:var(--paper)}
+
+/* Les six disques : écrasés au repos, étirés quand on est devant */
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ruban .col{width:min(41vw,680px);gap:0;background:var(--paper);transition:background-color .5s}
+#disques{padding:14px 22px 16px!important}
+#disques{list-style:none;padding:0;display:grid}
+#disques button{pointer-events:auto;display:grid;grid-template-columns:1fr 3.2em;gap:18px;align-items:end;width:100%;padding:9px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:700;line-height:1;text-align:right;cursor:pointer}
+#disques .title{display:block;height:clamp(13px,2.3vh,20px);transition:height .55s cubic-bezier(.2,.9,.2,1),color .5s}
+#disques button:hover .title{height:clamp(20px,3.8vh,34px)}
+#disques [aria-current] .title{height:clamp(62px,13.5vh,124px)}
+#infos{display:grid;gap:4px;padding:16px 22px 20px;background:var(--ink);color:var(--paper);font-weight:600;transition:background-color .5s,color .5s}
+#infos button{pointer-events:auto;justify-self:start;min-height:44px;margin-top:8px;padding:0 1em;border:0;background:var(--paper);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+#infos button:hover{text-decoration:underline;text-underline-offset:4px}
+
+#titres{width:min(560px,calc(100vw - 32px));max-height:min(760px,86vh);margin:auto;padding:0;border:0;background:var(--ink);color:var(--paper);overflow:hidden}
+#titres[open]{display:flex;flex-direction:column}
+#titres::backdrop{background:var(--paper);opacity:.72}
+#titres header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 16px 16px 22px;background:var(--paper);color:var(--ink)}
+#titres h2{font-size:24px;font-weight:900;line-height:1.1}
+#titres ol{list-style:none;padding:8px 0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--paper) transparent}
+#titres button{border:0;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer;min-height:46px;padding:0 22px}
+#titres li button{display:flex;align-items:center;gap:14px;width:100%;text-align:left}
+#titres li button:hover,#titres [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#titres i{flex:none;width:12px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 50%,100% 50%,0 100%)}
+#titres [aria-pressed=true] i{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+#titres :focus-visible{outline-color:currentColor;outline-offset:-4px}
+.vide{padding:18px 22px;font-weight:600}
+
+@media (max-aspect-ratio:17/20){
+  #accueil .note{max-width:calc(100% - 100px)}
+  #seuil{grid-template-columns:1fr;gap:10px}#seuil .title{height:13vh}#seuil #sans .title{height:7vh}
+  #son{right:16px;padding:0 12px}#son span{display:none}
+  #ruban .col{left:var(--g);right:var(--g);width:auto;top:auto;bottom:var(--g);transform:none;gap:10px}
+  #disques{padding:8px 14px 10px!important}#infos{padding:12px 14px 14px}#disques button{padding:5px 0}#disques .title{height:11px}#disques [aria-current] .title{height:7.5vh}
+  #infos{font-size:15px}
+  #montreuil .col,#carre .col,#diamant .col,#pyramide .col{left:var(--g);right:var(--g);width:auto;top:auto;bottom:var(--g);transform:none;gap:8px}
+  #carre .title{width:min(62vw,34svh)}#diamant .title{width:min(72vw,40svh)}
+  .duo{flex-direction:column;gap:8px}
+  #carre .play,#diamant .play,.duo .play{width:fit-content}
+  #formes{right:0;top:36%}
+  .fin{bottom:170px;right:var(--g)}
+  footer{font-size:13px}
+}
+@media (max-height:620px) and (min-aspect-ratio:17/20){body{font-size:15px}.col{gap:8px}}
